@@ -1,6 +1,6 @@
 **Eventos: de interacción con la interfaz y de Mapea**  
 
-La gestión de los eventos en el pugin se suele iniciar en la [fachada del control](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/wiki/facade-js-mipluginControl.js), después de haber compilado el _template_ en el método _createView_, ya que necesitamos tener acceso a los **elementos** html de la interfaz del plugin:  
+La gestión de los eventos en el pugin se suele iniciar en la [fachada del control](https://github.com/sigcorporativo-ja/mapea-create-plugin/wiki/facade-js-mipluginControl.js), después de haber compilado el _template_ en el método _createView_, ya que necesitamos tener acceso a los **elementos** html de la interfaz del plugin:  
 ```javascript
 createView(map) 
 {

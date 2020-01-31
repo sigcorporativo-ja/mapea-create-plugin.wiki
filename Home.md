@@ -1,4 +1,4 @@
-Este [paquete de desarrollo de plugins](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack) simplifica en gran medida el trabajo del programador, al automatizar la creación de su estructura. Partimos de la base de que se ha usado  y se dispone ya de la estructura del plugin, siguiendo las instrucciones del fichero [README.MD](https://github.com/sigcorporativo-ja/Mapea4-dev-webpack/blob/master/README.md), y de que se dispone ya por tanto de los ficheros que se describen en esta guía.
+Este [paquete de desarrollo de plugins](https://github.com/sigcorporativo-ja/mapea-create-plugin) simplifica en gran medida el trabajo del programador, al automatizar la creación de su estructura. Partimos de la base de que se ha usado  y se dispone ya de la estructura del plugin, siguiendo las instrucciones del fichero [README.MD](https://github.com/sigcorporativo-ja/mapea-create-plugin/blob/master/README.md), y de que se dispone ya por tanto de los ficheros que se describen en esta guía.
 
 **Fachada e implementación**  
 
