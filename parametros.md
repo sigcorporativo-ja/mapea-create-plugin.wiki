@@ -12,7 +12,7 @@ var myPlugin = new M.plugin.miplugin({
           "valor": "625000",
           "numero": "500.000"
         }
-      });
+      ]);
 ```  
 Los parámetros que recibe están en formato **json**. En este caso, consiste en un array 'escalas' de tuplas 'valor/numero'. En el método constructor del plugin, necesitamos por tanto declarar este parámetro, que podremos guardar en el atributo correspondiente:  
 
