@@ -64,7 +64,27 @@ Si el plugin dispone de un Panel, al añadir el control al mismo, este lo añadr
   this.panel_.addControls(this.controls_);
   this.map_.addPanels(this.panel_);
 ```  
-Es recomendable que después de añadir el plugin al mapa, se lance el evento **M.evt.ADDED_TO_MAP**. Cada plugin, en función de su lógica interna, deberá hacer unas u otras comprobaciones previas (¿están inicializados los controles internos? etc.). 
+Es recomendable que después de añadir el plugin al mapa, se lance el evento **M.evt.ADDED_TO_MAP**. Cada plugin, en función de su lógica interna, deberá hacer unas u otras comprobaciones previas (¿están inicializados los controles internos? etc.).  
+
+Podemos aprovechar dicho evento para realizar las acciones que necesitemos ejecutar posteriormente a la adición del Panel al mapa, por ejemplo si nuestro panel es "collapsible", pero queremos que aparezca abierto por defecto:
+
+```javascript
+  var this_ = this;  
+  this.panel_ = new M.ui.Panel('mipanel', {
+                "collapsible": true,
+                "className": "m-map-info",
+                "position": M.ui.position.TR
+        });
+    }
+  // Después de añadirlo, lo abrimos
+  this.panel_.on(M.evt.ADDED_TO_MAP, function (html) {
+    this_.panel_.open();
+  });
+
+  // esto asigna a su vez el panel al control
+  this.panel_.addControls(this.controls_);
+  this.map_.addPanels(this.panel_);
+```  
 
 **> destroy**  
 Este método será ejecutado cuando el plugin sea removido del mapa. Es decir, será en este método donde tendremos que deshacer los cambios que realizó dicho plugin. Por ejemplo, para el caso anterior, tendremos que eliminar el control personalizado del mapa:  
