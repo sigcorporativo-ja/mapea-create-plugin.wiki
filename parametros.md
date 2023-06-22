@@ -71,4 +71,55 @@ De esta manera, en la propia plantilla podremos acceder al parámetro tratándol
 	</div>   
 </div>
 ```
-En la plantilla podemos usar semántica [handlebars](http://handlebarsjs.com/).
+En la plantilla podemos usar semántica [handlebars](http://handlebarsjs.com/).  
+
+### Parámetros asíncronos
+
+Puede que los parámetros con los que queramos inicializar la interfaz del plugin procedan de una fuente asíncrona, por lo que hasta que no tengamos la respuesta de dicha fuente, no podemos realizar la compilación de la plantilla.  
+
+En el siguiente ejemplo, lanzamos una llamada a una url externa que nos devuelve un json que contiene la información necesaria para nuestro template:  
+
+```javascript 
+// facade/js/mipluginControl.js
+// Definimos un metodo axiliar que devuelve un Promise con 
+// la respuesta de la url
+getUrl() {
+     const urlPromise_ = new Promise((success, fail) => {
+      // Usamos un control de timeout opcional
+      setTimeout(() => {
+        const err = new Error('CONNECTION TIMEOUT');
+        fail(err);
+      }, 3000);
+      // Realizamos la llamada. En este ejemplo, la variable 
+      // this.url_ contiene la url a la que conectarnos, y la 
+      // respuesta será un json
+      M.remote.get(this.url_).then((response) => {
+        let respuesta = {};
+        try {
+          respuesta = JSON.parse(response.text);
+        } catch (err) {
+          M.exception(err);
+        }
+        success(respuesta);
+      });
+    });
+    
+    return urlPromise_;
+  }
+
+  createView(map) {
+    // .. posible definicion de  M.template.compileSync
+    
+    const promise = new Promise((success, fail) => {
+      // Llamar a nuestro metodo auxiliar
+      this.getUrl().then((respuestaUrl) => {
+        // Ya disponemos del json de respuesta
+        const html = M.template.compileSync(template, {'vars' : { 'nombre': respuestaUrl.informacion}});
+        // Añadir código dependiente del DOM
+        success(html);
+      })
+    });
+    
+    return promise;
+  }
+``` 
